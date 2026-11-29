@@ -1,0 +1,17 @@
+{
+  "name": "scalaland",
+  "owner": {
+    "name": "Scalaland",
+    "url": "https://github.com/scalalandio"
+  },
+  "metadata": {
+    "description": "Agent skills for using Scalaland's Scala libraries (Chimney, ...) - one plugin per library."
+  },
+  "plugins": [
+    {
+      "name": "chimney",
+      "source": "./plugins/chimney",
+      "description": "Skills for using Chimney: Transformer, PartialTransformer and Patcher derivation and customization, partial results and errors, integrations (cats, ScalaPB, Java collections, smart constructors), migration and troubleshooting."
+    }
+  ]
+}
