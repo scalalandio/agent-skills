@@ -1,6 +1,6 @@
-# Chimney 2.1.1 API cheat sheet
+# Chimney 2.1.2 API cheat sheet
 
-Condensed from <https://chimney.readthedocs.io/en/2.1.1/cheatsheet/>, with method names checked against the 2.1.1
+Condensed from <https://chimney.readthedocs.io/en/2.1.2/cheatsheet/>, with method names checked against the 2.1.1
 sources (where the docs page used older names, the source name is given). Assumes `import io.scalaland.chimney.dsl._`
 plus `import io.scalaland.chimney.{Transformer, PartialTransformer, Patcher}` for `derive` / `define`.
 

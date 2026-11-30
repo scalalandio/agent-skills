@@ -13,7 +13,7 @@ description: >-
 license: Apache-2.0
 metadata:
   library: chimney
-  library-version: "2.1.1"
+  library-version: "2.1.2"
 ---
 
 # Chimney cookbook
@@ -21,9 +21,9 @@ metadata:
 Short, verified recipes. Imports assumed unless shown: `import io.scalaland.chimney.dsl._` (Scala 3: `.*` works
 too).
 
-Version: written for Chimney 2.1.1. Check the version in the user's build (`build.sbt` / `build.mill` /
+Version: written for Chimney 2.1.2. Check the version in the user's build (`build.sbt` / `build.mill` /
 `project.scala` `//> using dep`); if it differs, prefer the docs for that version:
-<https://chimney.readthedocs.io/en/2.1.1/cookbook/> (replace 2.1.1 with the version used).
+<https://chimney.readthedocs.io/en/2.1.2/cookbook/> (replace 2.1.2 with the version used).
 
 Other recipes live in sibling skills: flags, `-Xmacro-settings`, nested customization and derivation modes in
 `chimney-flags-and-derivation`; patching recipes (same-type patch, keep/set/clear from JSON) in `chimney-patching`;

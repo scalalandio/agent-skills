@@ -1,4 +1,4 @@
-# Chimney 2.1.1 `partial` API reference
+# Chimney 2.1.2 `partial` API reference
 
 ```scala
 import io.scalaland.chimney.partial            // partial.Result, partial.Error, partial.Path, ...

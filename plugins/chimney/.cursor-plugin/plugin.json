@@ -1,6 +1,6 @@
 {
   "name": "chimney",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "Skills for using Chimney: deriving and customizing Transformers, PartialTransformers and Patchers, working with partial results, integrations (cats, ScalaPB, Java collections, smart constructors), migrating from older Chimney versions or other mapping libraries, and troubleshooting derivation.",
   "author": {
     "name": "Scalaland",

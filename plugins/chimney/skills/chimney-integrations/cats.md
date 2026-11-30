@@ -1,7 +1,7 @@
-# Cats instances for Chimney types (`chimney-cats` 2.1.1)
+# Cats instances for Chimney types (`chimney-cats` 2.1.2)
 
 All of these come from `import io.scalaland.chimney.cats._`. Several are combined into one implicit to avoid
-ambiguities. Source: [cookbook, Cats instances](https://chimney.readthedocs.io/en/2.1.1/cookbook/#cats-instances).
+ambiguities. Source: [cookbook, Cats instances](https://chimney.readthedocs.io/en/2.1.2/cookbook/#cats-instances).
 
 ## Instances
 

@@ -1,4 +1,4 @@
-# Chimney 2.1.1 supported shapes in detail
+# Chimney 2.1.2 supported shapes in detail
 
 Examples assume `import io.scalaland.chimney.dsl._`. Every shape works the same way with partial transformers
 (`transformIntoPartial`/`intoPartial`), which additionally allow fallible steps.
@@ -130,6 +130,17 @@ Option(Foo("value")).into[Option[Bar]]
 - Source: any `scala.collection.Iterable` or `Array`; target: any collection with an implicit
   `scala.collection.Factory`, or `Array`. Elements are converted recursively.
 - Maps are collections of pairs: `Map[K, V]` -> `Array[(K2, V2)]`, `Vector[(K, V)]` -> `ListMap[K2, V2]`, ...
+- `scala.collection.immutable.::` (a non-empty `List`, no `Factory`), since **2.1.2** (2.0.x-2.1.1 did not recognize
+  it at all, e.g. `::[A]` -> `List[B]` failed):
+  - as a source it converts like any `List`;
+  - as a target: from another `::` with total and partial transformers (mapping keeps it non-empty), from any other
+    collection only with partial transformers (empty input fails);
+  - `.everyItem` works on `::` in DSL paths, and `::` targets can be merged with collection fallbacks.
+
+```scala
+::(Foo("a"), List(Foo("b"))).transformInto[::[Bar]]          // total
+List(Foo("a")).transformIntoPartial[::[Bar]].asOption         // Some(...); List.empty gives None
+```
 - Partial transformers report indices/keys in error paths: `(1).a`, `keys(Bar(None)).a`, `(Bar(Some(value))).a`.
 - `java.util` collections (JVM, built in since 2.0.0) and cats collections: `chimney-integrations`; own collection
   types: `chimney-custom-integration`.

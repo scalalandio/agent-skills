@@ -1,6 +1,6 @@
-# Chimney 2.1.1 flag reference
+# Chimney 2.1.2 flag reference
 
-Verified against the 2.1.1 sources (`TransformerTargetFlagsDsl`, `TransformerSourceFlagsDsl`, `TransformerFlagsDsl`,
+Verified against the 2.1.2 sources (`TransformerTargetFlagsDsl`, `TransformerSourceFlagsDsl`, `TransformerFlagsDsl`,
 `PatcherPatchedValueFlagsDsl`, and the `-Xmacro-settings` parsers in the derivation `Configurations`).
 
 Columns:
@@ -46,7 +46,7 @@ Built-in comparisons: `TransformedNamesComparison.BeanAware`, `StrictEquality`, 
 `CamelSnakeCaseEquality`, and the base class `IgnorePrefix("Prefix")` to extend with a `case object`. A custom
 comparison must be a top-level (or object-nested) `object` compiled in an earlier module than its use.
 
-Note: the 2.1.1 cookbook/cheatsheet tables spell two of these wrongly - the real methods are
+Note: the cookbook/cheatsheet tables before 2.1.2 spelled two of these wrongly - the real methods are
 `.enableIgnoreUnmatchedBeanSetters` (not `.enableBeanSettersIgnoreUnmatched`) and
 `.enableUnmatchedSubtypePolicyCheck(...)` (not `.enableUnmatchedSubtypePolicy(...)`). The setting names in the tables
 are correct.

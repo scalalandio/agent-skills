@@ -1,7 +1,7 @@
-# Enum <-> String recipes (Chimney 2.1.1)
+# Enum <-> String recipes (Chimney 2.1.2)
 
 Complete versions of the "Encoding / decoding sealed traits and enums as `String`" recipe from the
-[Chimney cookbook](https://chimney.readthedocs.io/en/2.1.1/cookbook/#encodingdecoding-sealedenum-with-string).
+[Chimney cookbook](https://chimney.readthedocs.io/en/2.1.2/cookbook/#encodingdecoding-sealedenum-with-string).
 All of them follow one pattern: a total `Transformer[E, String]` and a `PartialTransformer[String, E]`. Once these
 implicits are in scope they are also used for nested fields (`case class Dto(color: String)` <-> `case class
 Model(color: Color)`), with `transformIntoPartial` for the decoding direction.

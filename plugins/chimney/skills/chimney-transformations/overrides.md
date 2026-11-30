@@ -1,4 +1,4 @@
-# Chimney 2.1.1 overrides reference (total transformers)
+# Chimney 2.1.2 overrides reference (total transformers)
 
 All overrides are available on `source.into[To]` (`TransformerInto`), `Transformer.define[From, To]`
 (`TransformerDefinition`) and on their partial counterparts (`intoPartial`, `PartialTransformer.define`). Overrides
@@ -74,8 +74,8 @@ NestedFoo(Foo("v", 1)).into[NestedBar]
 | `.withSealedSubtypeUnmatched(_.matching[ToSubtype])` | marks a target subtype as intentionally never produced (only matters with `enableUnmatchedSubtypePolicyCheck(FailOnUnmatchedTargetSubtype)`) |
 | `.withEnumCaseUnmatched(_.matching[ToSubtype])` | alias of the above |
 
-`withSealedSubtypeUnmatched` takes a **selector**, not a type parameter (the 2.1.1 cheatsheet shows
-`withSealedSubtypeUnmatched[ToSubtype]`, which is wrong).
+`withSealedSubtypeUnmatched` takes a **selector**, not a type parameter (the cheatsheet before 2.1.2
+showed `withSealedSubtypeUnmatched[ToSubtype]`, which is wrong).
 
 The subtype overrides work on the top-level source. For an ADT nested inside a field/`Option`/collection use the
 `withField*` forms with `.matching[...]`:

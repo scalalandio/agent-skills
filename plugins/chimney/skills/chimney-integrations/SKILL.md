@@ -14,7 +14,7 @@ description: >-
 license: Apache-2.0
 metadata:
   library: chimney
-  library-version: "2.1.1"
+  library-version: "2.1.2"
 ---
 
 # Chimney integrations: Java, Cats, ScalaPB and third-party modules
@@ -22,9 +22,9 @@ metadata:
 What each integration covers, which artifact or import it needs, and how it behaves. To make your **own** types work,
 see `chimney-custom-integration`.
 
-Version: written for Chimney 2.1.1. Check the version in the user's build (`build.sbt` / `build.mill` /
+Version: written for Chimney 2.1.2. Check the version in the user's build (`build.sbt` / `build.mill` /
 `project.scala` `//> using dep`); if it differs, prefer the docs for that version:
-<https://chimney.readthedocs.io/en/2.1.1/cookbook/#java-collections-integration> (replace 2.1.1 with the version
+<https://chimney.readthedocs.io/en/2.1.2/cookbook/#java-collections-integration> (replace 2.1.2 with the version
 used). The 1.x line had a different setup: a separate Java module and Cats collection implicits. Read
 `chimney-migration` when the user is coming from 1.x.
 
@@ -33,14 +33,14 @@ used). The 1.x line had a different setup: a separate Java module and Cats colle
 | You want | Artifact | Import |
 |---|---|---|
 | `java.util.*` collections/maps, `Optional`, streams, boxed primitives (JVM only) | none, built in | none |
-| `partial.Result` <-> `Validated`, Cats type class instances for Chimney types | `"io.scalaland" %%% "chimney-cats" % "2.1.1"` | `import io.scalaland.chimney.cats._` |
+| `partial.Result` <-> `Validated`, Cats type class instances for Chimney types | `"io.scalaland" %%% "chimney-cats" % "2.1.2"` | `import io.scalaland.chimney.cats._` |
 | `F[A] => F[B]` with `Traverse[F]`, `F[A] => G[B]` with `F ~> G`, `NonEmptyMap`/`NonEmptySet` same-container mapping | `chimney-cats` | none (classpath only) |
-| Scala collections <-> `cats.data` collections (`Chain`, `NonEmptyList`, ...) | `"com.kubuszok" %%% "kindlings-cats-integration" % "0.3.4"` | none (classpath only) |
-| ScalaPB `wrappers.*Value`, `ByteString`, `Timestamp`, `Duration`, `Empty` | `"io.scalaland" %%% "chimney-protobufs" % "2.1.1"` | none (classpath only) |
+| Scala collections <-> `cats.data` collections (`Chain`, `NonEmptyList`, ...) | `"com.kubuszok" %%% "kindlings-cats-integration" % "0.4.1"` | none (classpath only) |
+| ScalaPB `wrappers.*Value`, `ByteString`, `Timestamp`, `Duration`, `Empty` | `"io.scalaland" %%% "chimney-protobufs" % "2.1.2"` | none (classpath only) |
 | ScalaPB empty `oneof`, `Unrecognized` enum values, `DefaultValue[UnknownFieldSet]` | `chimney-protobufs` | `import io.scalaland.chimney.protobufs._` |
 
 Use `%%` for JVM-only builds and `%%%` when cross-compiling to Scala.js / Scala Native. scala-cli:
-`//> using dep io.scalaland::chimney-cats::2.1.1`.
+`//> using dep io.scalaland::chimney-cats::2.1.2`.
 
 Several of these are "classpath-only" because since 2.0.0 they are loaded with `ServiceLoader` as macro extensions
 (Hearth `StandardMacroExtension`s or Chimney `ChimneyMacroExtension`s). They only need to be on the **compile**
@@ -142,7 +142,7 @@ Since 2.0.0 `chimney-cats` no longer teaches Chimney about `Chain`, `NonEmptyLis
 [Kindlings](https://github.com/kubuszok/kindlings)' Hearth extension instead. It needs no import:
 
 ```scala
-libraryDependencies += "com.kubuszok" %%% "kindlings-cats-integration" % "0.3.4"
+libraryDependencies += "com.kubuszok" %%% "kindlings-cats-integration" % "0.4.1"
 ```
 
 | Direction | Total `Transformer` | `PartialTransformer` |
@@ -216,7 +216,7 @@ included. See the `kindlings-integrations` skill.
   `Cannot create <TypeName> from empty collection`. Tests that match on the old text need updating.
 - **Cats collections stopped converting after upgrading to 2.x**: `chimney-cats` no longer contains the
   `cats.data` collection support. Add `kindlings-cats-integration`. Keep it on a version built against the same Hearth
-  as Chimney: Chimney 2.1.1 uses Hearth 0.4.4 and was tested with `kindlings-cats-integration` 0.3.4.
+  as Chimney: Chimney 2.1.2 uses Hearth 0.4.6 and was tested with `kindlings-cats-integration` 0.4.1.
 - **The Kindlings extension silently does nothing on Scala 3.** A macro extension must be loadable by the compiler that
   expands the macro. If its TASTy is newer than the user's compiler, Hearth skips it. Chimney 2.x already requires
   Scala 3.9.0+, so keep the compiler on 3.9.0 or newer.
@@ -230,7 +230,7 @@ included. See the `kindlings-integrations` skill.
 - **Protobuf `Empty` case: "can't transform coproduct instance ...Empty to ..."** while decoding a `oneof` or enum.
   Add `import io.scalaland.chimney.protobufs._` or handle the case explicitly. The import works only for the default
   `oneof` output and `sealed_value`. `sealed_value_optional` needs nothing.
-- **The `2.1.1` docs say the import is needed for `Empty` and `Duration`.** In 2.1.1 these are served by the classpath
-  extension. The import only matters for empty `oneof`, `Unrecognized` enums and `DefaultValue[UnknownFieldSet]`.
+- **Docs before 2.1.2 say the import is needed for `Empty` and `Duration`.** Since 2.0.0 these are served by the
+  classpath extension. The import only matters for empty `oneof`, `Unrecognized` enums and `DefaultValue[UnknownFieldSet]`.
 - **Old protobuf implicit names** (`totalTransformerFromBoolValueToBoolean`, `ProtobufTransformerImplicits`, ...) were
   removed or renamed in 2.0.0. Do not refer to them. Rely on the classpath extension and the package import.

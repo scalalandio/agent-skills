@@ -14,7 +14,7 @@ description: >-
 license: Apache-2.0
 metadata:
   library: chimney
-  library-version: "2.1.1"
+  library-version: "2.1.2"
 ---
 
 # Chimney partial transformations
@@ -24,9 +24,9 @@ A `PartialTransformer[From, To]` may fail for some inputs: it returns `partial.R
 mode), each with a path to the failing field/index/key. Typical use: decoding DTOs / protobuf / JSON models into a
 validated domain model ("domain decoder"), while the opposite direction is a total `Transformer` ("domain encoder").
 
-**Version:** written for Chimney 2.1.1. Check the version in the user's build (`build.sbt` / `build.mill` /
+**Version:** written for Chimney 2.1.2. Check the version in the user's build (`build.sbt` / `build.mill` /
 `project.scala` `//> using dep`); if it differs, prefer the docs for that version:
-https://chimney.readthedocs.io/en/2.1.1/supported-transformations/ (replace `2.1.1` with the version used).
+https://chimney.readthedocs.io/en/2.1.2/supported-transformations/ (replace `2.1.2` with the version used).
 
 Everything from `chimney-transformations` (shapes, flags, `withFieldConst`/`Computed`/`Renamed`, subtype overrides,
 `withConstructor`, `withFallback`, `forAll`, name matching) works unchanged on the partial builders; this skill covers
@@ -207,8 +207,8 @@ implicit val cfg = TransformerConfiguration.default.enableImplicitConflictResolu
 ## Links
 
 - Total vs Partial and `partial.Result` utilities:
-  https://chimney.readthedocs.io/en/2.1.1/supported-transformations/#total-transformers-vs-partialtransformers
+  https://chimney.readthedocs.io/en/2.1.2/supported-transformations/#total-transformers-vs-partialtransformers
 - Resolving total vs partial priority:
-  https://chimney.readthedocs.io/en/2.1.1/supported-transformations/#resolving-priority-of-implicit-total-vs-partial-transformers
-- `partial` sources: https://github.com/scalalandio/chimney/tree/2.1.1/chimney/src/main/scala/io/scalaland/chimney/partial
-- `PartialTransformer`: https://github.com/scalalandio/chimney/blob/2.1.1/chimney/src/main/scala/io/scalaland/chimney/PartialTransformer.scala
+  https://chimney.readthedocs.io/en/2.1.2/supported-transformations/#resolving-priority-of-implicit-total-vs-partial-transformers
+- `partial` sources: https://github.com/scalalandio/chimney/tree/2.1.2/chimney/src/main/scala/io/scalaland/chimney/partial
+- `PartialTransformer`: https://github.com/scalalandio/chimney/blob/2.1.2/chimney/src/main/scala/io/scalaland/chimney/PartialTransformer.scala

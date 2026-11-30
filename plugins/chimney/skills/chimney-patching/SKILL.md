@@ -14,7 +14,7 @@ description: >-
 license: Apache-2.0
 metadata:
   library: chimney
-  library-version: "2.1.1"
+  library-version: "2.1.2"
 ---
 
 # Chimney patching
@@ -24,9 +24,9 @@ overwrites the field of the same name in `obj`, every field of `A` absent from t
 have to have the same type as the patched field - Chimney converts them with its `Transformer` logic (wrapping /
 unwrapping `AnyVal`s, nested case classes, collections, ...).
 
-Version: written for Chimney 2.1.1. Check the version in the user's build (`build.sbt` / `build.mill` /
+Version: written for Chimney 2.1.2. Check the version in the user's build (`build.sbt` / `build.mill` /
 `project.scala` `//> using dep`); if it differs, prefer the docs for that version:
-<https://chimney.readthedocs.io/en/2.1.1/supported-patching/> (replace 2.1.1 with the version used).
+<https://chimney.readthedocs.io/en/2.1.2/supported-patching/> (replace 2.1.2 with the version used).
 
 Related skills: flags in general, project-wide `-Xmacro-settings` and the derivation policy are in
 `chimney-flags-and-derivation`; transformations (which Patchers reuse for field values) in `chimney-transformations`;

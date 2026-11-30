@@ -14,7 +14,7 @@ description: >-
 license: Apache-2.0
 metadata:
   library: chimney
-  library-version: "2.1.1"
+  library-version: "2.1.2"
 ---
 
 # Integrating your own types with Chimney
@@ -22,9 +22,9 @@ metadata:
 How to teach Chimney about types it cannot handle out of the box, so that `transformInto` / `transformIntoPartial` /
 `patchUsing`, recursive derivation and DSL paths (`everyItem`, `matchingSome`, ...) all work with them.
 
-Version: written for Chimney 2.1.1 (built on Hearth 0.4.4). Check the version in the user's build (`build.sbt` /
+Version: written for Chimney 2.1.2 (built on Hearth 0.4.6). Check the version in the user's build (`build.sbt` /
 `build.mill` / `project.scala` `//> using dep`); if it differs, prefer the docs for that version:
-<https://chimney.readthedocs.io/en/2.1.1/cookbook/#integrations> (replace 2.1.1 with the version used). Before
+<https://chimney.readthedocs.io/en/2.1.2/cookbook/#integrations> (replace 2.1.2 with the version used). Before
 writing anything, check whether `chimney-integrations` already covers the type (Java, Cats, ScalaPB, Enumz, Neotype,
 Refined4s, ZIO Prelude).
 
@@ -76,7 +76,7 @@ implicit def smartConstructedPartial[From, To](implicit sc: SmartConstructor[Fro
   PartialTransformer[From, To](value => partial.Result.fromEitherString(sc.parse(value)))
 ```
 
-Ready-made recipes (verified in the 2.1.1 docs):
+Ready-made recipes (verified in the 2.1.2 docs):
 
 ```scala
 // scala-newtype (Scala 2, -Ymacro-annotations). Coercible does not validate: use only over already-validated types
@@ -106,7 +106,7 @@ need a separate implicit per pair of container types.
 
 ## `integrations` type classes: quick reference
 
-Signatures at 2.1.1, all in `io.scalaland.chimney.integrations`:
+Signatures at 2.1.2, all in `io.scalaland.chimney.integrations`:
 
 ```scala
 trait DefaultValue[Value] { def provide(): Value }
@@ -229,8 +229,8 @@ retired and superseded by Hearth.
   example when the Scala 3 TASTy is newer than the user's compiler. Build Scala 3 extensions with the oldest Scala 3
   your users run; for Chimney 2.x that is 3.9.0.
 - **Hearth version mismatch**: an extension compiled against a different Hearth than the one Chimney uses can fail to
-  load or link. Chimney 2.1.1 depends on Hearth 0.4.4. Depend on the same version (`"com.kubuszok" %% "hearth" %
-  "0.4.4"`) and keep one Hearth version on the classpath.
+  load or link. Chimney 2.1.2 depends on Hearth 0.4.6. Depend on the same version (`"com.kubuszok" %% "hearth" %
+  "0.4.6"`) and keep one Hearth version on the classpath.
 - **Scala 2 cross-quotes referencing companions of your own module's classes** may not resolve at the downstream
   expansion site (hearth#320). Route those calls through a plain helper `object`, fully qualified inside the quote.
   Inside `Expr.quote` on Scala 2, also avoid package-object or Java-`enum` **constants** (e.g. `TimeUnit.SECONDS`) and

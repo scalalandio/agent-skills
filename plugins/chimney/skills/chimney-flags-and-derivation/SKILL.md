@@ -14,7 +14,7 @@ description: >-
 license: Apache-2.0
 metadata:
   library: chimney
-  library-version: "2.1.1"
+  library-version: "2.1.2"
 ---
 
 # Chimney flags and derivation modes
@@ -24,9 +24,9 @@ Flags switch optional behaviours of Chimney's macros on or off (default values, 
 restricted. What each flag does in detail belongs to `chimney-transformations` / `chimney-partial-transformations` /
 `chimney-patching`; the complete list is in [flags-reference.md](flags-reference.md).
 
-Version: written for Chimney 2.1.1. Check the version in the user's build (`build.sbt` / `build.mill` /
+Version: written for Chimney 2.1.2. Check the version in the user's build (`build.sbt` / `build.mill` /
 `project.scala` `//> using dep`); if it differs, prefer the docs for that version:
-<https://chimney.readthedocs.io/en/2.1.1/cookbook/> (replace 2.1.1 with the version used).
+<https://chimney.readthedocs.io/en/2.1.2/cookbook/> (replace 2.1.2 with the version used).
 
 ## Where a flag can be set
 
@@ -248,8 +248,8 @@ With no `allowedScopes`: `Structural derivation of ... is globally disabled.`; t
   `transparent inline given TransformerConfiguration[?] = TransformerConfiguration.default...`.
 - **Implicit `Transformer` used although I set flags in the config** - expected: config flags only affect
   derivations. Put the flag on `.into[T]` (which skips the implicit) or rebuild the implicit with the flag.
-- **The docs' tables list `.enableBeanSettersIgnoreUnmatched` and `.enableUnmatchedSubtypePolicy(...)`** - these do
-  not compile; the 2.1.1 methods are `.enableIgnoreUnmatchedBeanSetters` and
+- **Docs before 2.1.2 list `.enableBeanSettersIgnoreUnmatched` and `.enableUnmatchedSubtypePolicy(...)`** - these do
+  not compile; the methods are `.enableIgnoreUnmatchedBeanSetters` and
   `.enableUnmatchedSubtypePolicyCheck(FailOnUnmatchedTargetSubtype)`.
 - **`object auto is not a member of package io.scalaland.chimney`** - `auto._` was removed in 2.0.0; delete the
   import (derivation comes from the companions) and use the derivation policy to restrict it.

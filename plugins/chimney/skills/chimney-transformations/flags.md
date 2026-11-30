@@ -1,4 +1,4 @@
-# Chimney 2.1.1 transformer flags reference
+# Chimney 2.1.2 transformer flags reference
 
 Flags change what derivation may use. Every `enableX` has a `disableX` counterpart (to switch off a flag enabled in
 an implicit config). They work on `into[...]`, `intoPartial[...]`, `Transformer.define`, `PartialTransformer.define`
@@ -45,7 +45,7 @@ enabled). `Unit`, literal singleton types, `case object`s and parameterless Scal
 | Flag (default off) | Effect |
 |---|---|
 | `enableDefaultValues` | use constructor default values |
-| `enableDefaultValueOfType[T]` | use default values only for parameters of type `T` (error hints call it `enableDefaultValueForType` - wrong name) |
+| `enableDefaultValueOfType[T]` | use default values only for parameters of type `T` (error hints before 2.1.2 called it `enableDefaultValueForType` - wrong name) |
 | `enableOptionDefaultsToNone` | missing `Option` parameters become `None` (a default value, when enabled, wins) |
 
 ## Wrappers, `Option`, conflicts
@@ -119,7 +119,7 @@ Requirements (the macro instantiates it from the classpath): it is an `object`; 
 | `enableUnusedFieldPolicyCheck(FailOnIgnoredSourceVal)` | a source field is not used | `.withFieldUnused(_.field)` |
 | `enableUnmatchedSubtypePolicyCheck(FailOnUnmatchedTargetSubtype)` | a target subtype is never produced | `.withSealedSubtypeUnmatched(_.matching[T])` / `.withEnumCaseUnmatched(...)` |
 
-(The 2.1.1 cheatsheet calls the second one `enableUnmatchedSubtypePolicy` - the real name ends with `Check`.)
+(The cheatsheet before 2.1.2 called the second one `enableUnmatchedSubtypePolicy` - the real name ends with `Check`.)
 
 ## Debugging
 

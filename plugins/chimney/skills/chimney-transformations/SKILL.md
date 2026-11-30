@@ -13,7 +13,7 @@ description: >-
 license: Apache-2.0
 metadata:
   library: chimney
-  library-version: "2.1.1"
+  library-version: "2.1.2"
 ---
 
 # Chimney total transformations
@@ -24,9 +24,9 @@ transformers, every shape Chimney supports out of the box and how to customize i
 (`partial.Result`, `Option` unwrapping, smart constructors, `withField*Partial`) live in
 `chimney-partial-transformations`.
 
-**Version:** written for Chimney 2.1.1. Check the version in the user's build (`build.sbt` / `build.mill` /
+**Version:** written for Chimney 2.1.2. Check the version in the user's build (`build.sbt` / `build.mill` /
 `project.scala` `//> using dep`); if it differs, prefer the docs for that version:
-https://chimney.readthedocs.io/en/2.1.1/supported-transformations/ (replace `2.1.1` with the version used).
+https://chimney.readthedocs.io/en/2.1.2/supported-transformations/ (replace `2.1.2` with the version used).
 
 Related skills: setup in `chimney-getting-started`; flags in implicit config, automatic vs semiautomatic derivation,
 derivation policy in `chimney-flags-and-derivation`; Java collections / cats / protobuf in `chimney-integrations`;
@@ -96,6 +96,7 @@ fields/subtypes - add an override, a flag or an implicit for the reported pair.
 | `Option[A]` -> `Option[B]`, `A` -> `Option[B]` | yes | `Option[A]` -> `B` only in partial transformers |
 | `Either[L, R]` -> `Either[L2, R2]`, `Left`/`Right` -> `Either` | yes | - |
 | `Iterable`/`Array` -> any collection with a `Factory`/`Array`, maps as collections of pairs | yes | `java.util` collections: `chimney-integrations` |
+| `::[A]` -> `::[B]` (non-empty `List`, since 2.1.2) | yes | other collections -> `::` only in partial transformers |
 | anything -> literal singleton type / `case object` | yes (`Unit` and `None.type` excluded) | - |
 | type without usable constructor (smart constructor, opaque type, trait) | - | `withConstructor`, `withConstructorTo` |
 | `A` with implicit conversion to `B` | - | `enableImplicitConversions` |
@@ -197,8 +198,8 @@ transparent inline given TransformerConfiguration[?] =
   derivation. Merging with `withFallback` also does not happen when `From <: To`.
 - **`no accessor named x in source type Foo`** - add `withFieldRenamed`/`withFieldConst`/`withFieldComputed`, or enable
   a source of values; the error suffix suggests which flag (`.enableMethodAccessors`, `.enableInheritedAccessors`,
-  `.enableDefaultValues`, `.enableOptionDefaultsToNone`). Note: it suggests `.enableDefaultValueForType`, but the
-  actual method is **`.enableDefaultValueOfType[T]`**.
+  `.enableDefaultValues`, `.enableOptionDefaultsToNone`, `.enableDefaultValueOfType[T]`). Before 2.1.2 the hint
+  wrongly said `.enableDefaultValueForType`; the method is **`.enableDefaultValueOfType[T]`**.
 - **Default value not used although enabled** - a source field with a matching name always wins; if converting it
   fails, derivation fails instead of falling back to the default. Defaults rank above `enableOptionDefaultsToNone`.
 - **Class with setters: `derivation from source: Source to Target is not supported`** - targets with `set*` methods or
@@ -231,7 +232,7 @@ transparent inline given TransformerConfiguration[?] =
 
 ## Links
 
-- Supported transformations: https://chimney.readthedocs.io/en/2.1.1/supported-transformations/
-- Cheat sheet: https://chimney.readthedocs.io/en/2.1.1/cheatsheet/
-- DSL sources: https://github.com/scalalandio/chimney/tree/2.1.1/chimney/src/main/scala-2/io/scalaland/chimney/dsl
-  (Scala 3: `.../scala-3/...`), flags: https://github.com/scalalandio/chimney/blob/2.1.1/chimney/src/main/scala/io/scalaland/chimney/dsl/TransformerTargetFlagsDsl.scala
+- Supported transformations: https://chimney.readthedocs.io/en/2.1.2/supported-transformations/
+- Cheat sheet: https://chimney.readthedocs.io/en/2.1.2/cheatsheet/
+- DSL sources: https://github.com/scalalandio/chimney/tree/2.1.2/chimney/src/main/scala-2/io/scalaland/chimney/dsl
+  (Scala 3: `.../scala-3/...`), flags: https://github.com/scalalandio/chimney/blob/2.1.2/chimney/src/main/scala/io/scalaland/chimney/dsl/TransformerTargetFlagsDsl.scala

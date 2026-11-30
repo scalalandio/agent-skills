@@ -1,7 +1,7 @@
-# Shipping a Chimney integration as a macro extension (Chimney 2.1.1)
+# Shipping a Chimney integration as a macro extension (Chimney 2.1.2)
 
-Adapted from <https://chimney.readthedocs.io/en/2.1.1/cookbook/#hearth-macro-extensions> and
-<https://chimney.readthedocs.io/en/2.1.1/cookbook/#chimney-macro-extensions>. Hearth API details are covered by the
+Adapted from <https://chimney.readthedocs.io/en/2.1.2/cookbook/#hearth-macro-extensions> and
+<https://chimney.readthedocs.io/en/2.1.2/cookbook/#chimney-macro-extensions>. Hearth API details are covered by the
 `hearth` plugin skills (`hearth-standard-extensions`, `hearth-macro-extensions`, `hearth-cross-quotes`). This file
 covers only what is Chimney-specific.
 
@@ -20,11 +20,11 @@ my-lib-chimney/      the extension; dependsOn(my-lib)
 
 ```scala
 // build.sbt of my-lib-chimney
-libraryDependencies += "com.kubuszok" %% "hearth" % "0.4.4"                // same Hearth as Chimney 2.1.1
-libraryDependencies += "io.scalaland" %% "chimney" % "2.1.1"               // only for a ChimneyMacroExtension
+libraryDependencies += "com.kubuszok" %% "hearth" % "0.4.6"                // same Hearth as Chimney 2.1.2
+libraryDependencies += "io.scalaland" %% "chimney" % "2.1.2"               // only for a ChimneyMacroExtension
 // only if you cross-compile ONE source for Scala 2.13 and 3 with Expr.quote/Expr.splice (cross-quotes):
 libraryDependencies ++= (CrossVersion.partialVersion(scalaVersion.value) match {
-  case Some((3, _)) => Seq(compilerPlugin("com.kubuszok" %% "hearth-cross-quotes" % "0.4.4"))
+  case Some((3, _)) => Seq(compilerPlugin("com.kubuszok" %% "hearth-cross-quotes" % "0.4.6"))
   case _            => Seq.empty
 })
 ```
@@ -82,7 +82,7 @@ With this artifact on the classpath, `"test".transformInto[MyWrapper]`, `MyWrapp
 any transformation that reaches these types recursively all work. Kindlings derivations also pick the provider up.
 
 Real-world examples:
-[`ProtobufsMacroExtension`](https://github.com/scalalandio/chimney/blob/2.1.1/chimney-protobufs/src/main/scala/io/scalaland/chimney/protobufs/internal/compiletime/ProtobufsMacroExtension.scala)
+[`ProtobufsMacroExtension`](https://github.com/scalalandio/chimney/blob/2.1.2/chimney-protobufs/src/main/scala/io/scalaland/chimney/protobufs/internal/compiletime/ProtobufsMacroExtension.scala)
 (value types plus a collection provider) and Kindlings' `kindlings-cats-integration` (collections and maps with smart
 constructors; see the `kindlings-custom-integration` skill).
 
@@ -138,9 +138,9 @@ returned `DerivedExpr`s with `map` / `flatMap`, which carry total vs partial thr
 `specialCasedExpr`.
 
 Real-world examples:
-[`ProtobufsChimneyMacroExtension`](https://github.com/scalalandio/chimney/blob/2.1.1/chimney-protobufs/src/main/scala/io/scalaland/chimney/protobufs/internal/compiletime/ProtobufsChimneyMacroExtension.scala)
+[`ProtobufsChimneyMacroExtension`](https://github.com/scalalandio/chimney/blob/2.1.2/chimney-protobufs/src/main/scala/io/scalaland/chimney/protobufs/internal/compiletime/ProtobufsChimneyMacroExtension.scala)
 (the `Duration` family and `Empty`) and
-[`CatsChimneyMacroExtension`](https://github.com/scalalandio/chimney/blob/2.1.1/chimney-cats/src/main/scala/io/scalaland/chimney/cats/internal/compiletime/CatsChimneyMacroExtension.scala)
+[`CatsChimneyMacroExtension`](https://github.com/scalalandio/chimney/blob/2.1.2/chimney-cats/src/main/scala/io/scalaland/chimney/cats/internal/compiletime/CatsChimneyMacroExtension.scala)
 (`Traverse` / `FunctionK` via `specialCasedOuterMap`).
 
 ## Caveats
