@@ -14,14 +14,14 @@ description: >-
 license: Apache-2.0
 metadata:
   library: chimney
-  library-version: "2.1.1"
+  library-version: "2.1.2"
 ---
 
 # Migrating to Chimney 2.x (and to Chimney from other libraries)
 
-Version: written for Chimney 2.1.1. Check the version in the user's build (`build.sbt` / `build.mill` /
+Version: written for Chimney 2.1.2. Check the version in the user's build (`build.sbt` / `build.mill` /
 `project.scala` `//> using dep`); if it differs, prefer the docs for that version:
-https://chimney.readthedocs.io/en/2.1.1/troubleshooting/ (replace `2.1.1` with the version used). Construct-by-
+https://chimney.readthedocs.io/en/2.1.2/troubleshooting/ (replace `2.1.2` with the version used). Construct-by-
 construct tables for Scala Automapper, Henkan and Ducktape are in [other-libraries.md](other-libraries.md).
 
 ## Before you start
@@ -59,10 +59,10 @@ libraryDependencies ++= Seq(
 )
 // after (2.x)
 libraryDependencies ++= Seq(
-  "io.scalaland" %% "chimney"           % "2.1.1",
-  "io.scalaland" %% "chimney-cats"      % "2.1.1",            // only if you use Validated / Cats instances
-  "io.scalaland" %% "chimney-protobufs" % "2.1.1",            // only if you use ScalaPB
-  "com.kubuszok" %% "kindlings-cats-integration" % "0.3.4"    // only if you convert cats.data collections
+  "io.scalaland" %% "chimney"           % "2.1.2",
+  "io.scalaland" %% "chimney-cats"      % "2.1.2",            // only if you use Validated / Cats instances
+  "io.scalaland" %% "chimney-protobufs" % "2.1.2",            // only if you use ScalaPB
+  "com.kubuszok" %% "kindlings-cats-integration" % "0.4.1"    // only if you convert cats.data collections
 )
 ```
 
@@ -71,7 +71,7 @@ libraryDependencies ++= Seq(
   The module exists in the repository only as an unpublished test suite.
 - `chimney-engine` (1.x, for reusing Chimney's derivation in other macro libraries) and `chimney-macro-commons` have
   no 2.x artifact; macro authors should use Hearth directly.
-- `kindlings-cats-integration` 0.3.4 is the version Chimney 2.1.1 is tested with (the docs page says 0.3.2); keep one
+- `kindlings-cats-integration` 0.4.1 is the version Chimney 2.1.2 is tested with; keep one
   Hearth version on the classpath.
 
 ### Source changes
@@ -113,7 +113,7 @@ adapters (see `chimney-troubleshooting`, `chimney-flags-and-derivation`).
 ## Older upgrades (condensed)
 
 Apply in order if starting below 1.0; full text in the
-[2.1.1 troubleshooting page](https://chimney.readthedocs.io/en/2.1.1/troubleshooting/).
+[2.1.2 troubleshooting page](https://chimney.readthedocs.io/en/2.1.2/troubleshooting/).
 
 **0.8.x -> 1.0.0** - mostly source compatible, *not* binary compatible (recompile everything).
 - `withCoproductInstance` deprecated -> `withSealedSubtypeHandled` / `withEnumCaseHandled` (removed in 2.x anyway).

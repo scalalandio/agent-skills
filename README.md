@@ -8,7 +8,7 @@ Each library is a separate plugin. Install only the ones your project uses.
 
 | Plugin | Library version | For |
 |---|---|---|
-| [`chimney`](plugins/chimney) | [Chimney](https://github.com/scalalandio/chimney) 2.1.1 | Deriving and customizing `Transformer`, `PartialTransformer`, `Patcher`, `Codec` and `Iso`: supported types, field/subtype overrides, flags, partial results and errors, integrations (cats, ScalaPB, smart constructors, custom types, macro extensions), migration from Chimney 1.x and other mapping libraries, troubleshooting |
+| [`chimney`](plugins/chimney) | [Chimney](https://github.com/scalalandio/chimney) 2.1.2 | Deriving and customizing `Transformer`, `PartialTransformer`, `Patcher`, `Codec` and `Iso`: supported types, field/subtype overrides, flags, partial results and errors, integrations (cats, ScalaPB, smart constructors, custom types, macro extensions), migration from Chimney 1.x and other mapping libraries, troubleshooting |
 
 The skills describe the library version shown above. They also tell the agent to check the version in your build
 and to consult the documentation of that version when it differs.

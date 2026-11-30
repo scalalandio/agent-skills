@@ -1,4 +1,4 @@
-# Chimney 2.1.1 merging multiple sources (`withFallback`)
+# Chimney 2.1.2 merging multiple sources (`withFallback`)
 
 Combine one main source with one or more fallback values into a single target, e.g. reassembling a flat DTO from
 pieces:

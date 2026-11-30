@@ -1,8 +1,8 @@
-# ScalaPB with `chimney-protobufs` 2.1.1 - details
+# ScalaPB with `chimney-protobufs` 2.1.2 - details
 
-Source: [cookbook, Protocol Buffers integration](https://chimney.readthedocs.io/en/2.1.1/cookbook/#protocol-buffers-integration).
+Source: [cookbook, Protocol Buffers integration](https://chimney.readthedocs.io/en/2.1.2/cookbook/#protocol-buffers-integration).
 The module's sources are at
-<https://github.com/scalalandio/chimney/tree/2.1.1/chimney-protobufs/src/main/scala/io/scalaland/chimney/protobufs>.
+<https://github.com/scalalandio/chimney/tree/2.1.2/chimney-protobufs/src/main/scala/io/scalaland/chimney/protobufs>.
 
 ## What comes from the classpath and what comes from the import
 

@@ -1,10 +1,10 @@
-# Chimney 2.1.1 compile error messages
+# Chimney 2.1.2 compile error messages
 
-Texts copied from the 2.1.1 sources
-([TransformerDerivationError.scala](https://github.com/scalalandio/chimney/blob/2.1.1/chimney/src/main/scala/io/scalaland/chimney/internal/compiletime/TransformerDerivationError.scala),
-[PatcherDerivationError.scala](https://github.com/scalalandio/chimney/blob/2.1.1/chimney/src/main/scala/io/scalaland/chimney/internal/compiletime/PatcherDerivationError.scala),
-[DerivationError.scala](https://github.com/scalalandio/chimney/blob/2.1.1/chimney/src/main/scala/io/scalaland/chimney/internal/compiletime/DerivationError.scala),
-[DslDefinitions.scala](https://github.com/scalalandio/chimney/blob/2.1.1/chimney/src/main/scala/io/scalaland/chimney/internal/compiletime/dsl/DslDefinitions.scala)).
+Texts copied from the 2.1.2 sources
+([TransformerDerivationError.scala](https://github.com/scalalandio/chimney/blob/2.1.2/chimney/src/main/scala/io/scalaland/chimney/internal/compiletime/TransformerDerivationError.scala),
+[PatcherDerivationError.scala](https://github.com/scalalandio/chimney/blob/2.1.2/chimney/src/main/scala/io/scalaland/chimney/internal/compiletime/PatcherDerivationError.scala),
+[DerivationError.scala](https://github.com/scalalandio/chimney/blob/2.1.2/chimney/src/main/scala/io/scalaland/chimney/internal/compiletime/DerivationError.scala),
+[DslDefinitions.scala](https://github.com/scalalandio/chimney/blob/2.1.2/chimney/src/main/scala/io/scalaland/chimney/internal/compiletime/dsl/DslDefinitions.scala)).
 `<...>` marks interpolated parts. In a terminal some names are highlighted in magenta.
 
 ## Structure
@@ -40,8 +40,9 @@ Consult https://chimney.readthedocs.io for usage examples.
 
 - `There are methods in <From> that might be used as accessors for <fields> in <To>. Consider using .enableMethodAccessors.`
 - `There are inherited definitions in <From> that might be used as accessors for <fields> in <To>. Consider using .enableInheritedAccessors.`
-- `There are default values for <fields> in <To>. Consider using .enableDefaultValues or .enableDefaultValueForType.`
-  The real DSL method is `.enableDefaultValueOfType[T]`. `enableDefaultValueForType` does not exist.
+- `There are default values for <fields> in <To>. Consider using .enableDefaultValues or .enableDefaultValueOfType.`
+  Before 2.1.2 the hint said `.enableDefaultValueForType`, which does not exist; the DSL method is
+  `.enableDefaultValueOfType[T]`.
 - `There are default optional values available for <fields> in <To>. Consider using .enableOptionDefaultsToNone.`
 
 ## Patcher errors

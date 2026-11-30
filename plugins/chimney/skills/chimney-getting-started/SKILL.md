@@ -14,7 +14,7 @@ description: >-
 license: Apache-2.0
 metadata:
   library: chimney
-  library-version: "2.1.1"
+  library-version: "2.1.2"
 ---
 
 # Getting started with Chimney
@@ -24,9 +24,9 @@ the two are "structurally similar": case class to case class by field names, sea
 enum by subtype names, collections to collections, `Option`s, `Either`s, value classes, tuples by position. You write
 only what cannot be inferred (a renamed field, a missing value, a validation).
 
-Version: written for Chimney 2.1.1. Check the version in the user's build (`build.sbt` / `build.mill` /
+Version: written for Chimney 2.1.2. Check the version in the user's build (`build.sbt` / `build.mill` /
 `project.scala` `//> using dep`); if it differs, prefer the docs for that version:
-https://chimney.readthedocs.io/en/2.1.1/quickstart/ (replace `2.1.1` with the version used). A one-page summary of
+https://chimney.readthedocs.io/en/2.1.2/quickstart/ (replace `2.1.2` with the version used). A one-page summary of
 every DSL method, flag and import is in [api-cheatsheet.md](api-cheatsheet.md).
 
 ## The type classes
@@ -46,37 +46,39 @@ target. It means the *provided* conversions may fail.
 
 Chimney 2.x is published for Scala **2.13** and Scala **3.9.0+** on JVM, Scala.js and Scala Native. On the JVM,
 Scala 2.13 artifacts need **JDK 11+** and Scala 3 artifacts need **JDK 17+** (also the JDK that *compiles* a JS /
-Native build). Older Scala versions: Scala 3.3-3.8 and 2.12 -> Chimney 1.x, 2.11 -> 0.5.x.
+Native build). Older Scala versions: Scala 3.3-3.8 and 2.12 -> Chimney 1.x, 2.11 -> 0.5.x. Since 2.1.2 the Scala.js
+artifacts are built with **Scala.js 1.23**, so Scala.js projects need sbt-scalajs (or the Scala.js CLI) **1.23.0+**
+to link them; Scala Native artifacts are built with 0.5.13.
 
 ```scala
 // sbt, JVM only
-libraryDependencies += "io.scalaland" %% "chimney" % "2.1.1"
+libraryDependencies += "io.scalaland" %% "chimney" % "2.1.2"
 // sbt, cross-compiled to Scala.js / Scala Native
-libraryDependencies += "io.scalaland" %%% "chimney" % "2.1.1"
+libraryDependencies += "io.scalaland" %%% "chimney" % "2.1.2"
 ```
 
 ```scala
 // Mill (1.x uses mvn"...", 0.x uses ivy"..."); `::` before the version = platform-specific artifact (JS/Native)
-def mvnDeps = Seq(mvn"io.scalaland::chimney:2.1.1")
+def mvnDeps = Seq(mvn"io.scalaland::chimney:2.1.2")
 // scala-cli
-//> using dep io.scalaland::chimney::2.1.1
+//> using dep io.scalaland::chimney::2.1.2
 ```
 
 Optional modules (same version as `chimney`, same `%%` / `%%%` choice):
 
 | Artifact | What it adds | Import |
 |---|---|---|
-| `"io.scalaland" %% "chimney-cats" % "2.1.1"` | `partial.Result` <-> `Validated`/`ValidatedNel`/`ValidatedNec`, Cats instances for `Transformer`, `PartialTransformer`, `partial.Result`, `Codec`, `Iso`; `F[A] => F[B]` via `Traverse` | `import io.scalaland.chimney.cats._` |
+| `"io.scalaland" %% "chimney-cats" % "2.1.2"` | `partial.Result` <-> `Validated`/`ValidatedNel`/`ValidatedNec`, Cats instances for `Transformer`, `PartialTransformer`, `partial.Result`, `Codec`, `Iso`; `F[A] => F[B]` via `Traverse` | `import io.scalaland.chimney.cats._` |
 | `"com.kubuszok" %% "kindlings-cats-integration" % <version>` | conversions to/from `NonEmptyList`, `NonEmptyChain`, `Chain`, `NonEmptyVector`, `NonEmptySet`, `NonEmptyMap`, ... | none, classpath only |
-| `"io.scalaland" %% "chimney-protobufs" % "2.1.1"` | ScalaPB well-known types: `wrappers.*Value`, `ByteString`, `Timestamp`, `Duration`, `Empty` (classpath only); empty `oneof`, `UnrecognizedEnum`, `UnknownFieldSet` (need the import) | `import io.scalaland.chimney.protobufs._` |
+| `"io.scalaland" %% "chimney-protobufs" % "2.1.2"` | ScalaPB well-known types: `wrappers.*Value`, `ByteString`, `Timestamp`, `Duration`, `Empty` (classpath only); empty `oneof`, `UnrecognizedEnum`, `UnknownFieldSet` (need the import) | `import io.scalaland.chimney.protobufs._` |
 
 - **Java types need nothing.** `java.util.Optional`, `java.util` collections and maps, `java.util.stream`s and boxed
   primitives (`java.lang.Integer`, ...) work out of the box on the JVM in 2.x. There is **no**
   `chimney-java-collections` artifact for 2.x (it was a 1.x module; in 2.x it is test-only and unpublished) - do not
   add it.
-- **Kindlings cats integration version**: Chimney 2.1.1 is built and tested with `kindlings-cats-integration`
-  **0.3.4** (the 2.1.1 docs page shows 0.3.2). Keep a single Hearth version on the classpath: Chimney 2.1.1 depends
-  on Hearth 0.4.4, so pick a Kindlings release compatible with it rather than the newest one blindly.
+- **Kindlings cats integration version**: Chimney 2.1.2 is built and tested with `kindlings-cats-integration`
+  **0.4.1**. Keep a single Hearth version on the classpath: Chimney 2.1.2 depends on Hearth 0.4.6, so pick a
+  Kindlings release built against it rather than the newest one blindly.
 - Only one Chimney (one Scala major) may be on a module's classpath; Chimney does not mix Scala 2 and Scala 3 macros.
 
 ## Imports
@@ -228,7 +230,7 @@ User
 - **Chimney is not a parser or validator.** It converts typed values; parse raw input with a JSON/IDL library first,
   and model validation with newtypes / smart constructors so `PartialTransformer` can find them.
 
-Docs: [Quick start](https://chimney.readthedocs.io/en/2.1.1/quickstart/),
-[Cheat sheet](https://chimney.readthedocs.io/en/2.1.1/cheatsheet/),
-[Supported transformations](https://chimney.readthedocs.io/en/2.1.1/supported-transformations/),
-[Supported patching](https://chimney.readthedocs.io/en/2.1.1/supported-patching/).
+Docs: [Quick start](https://chimney.readthedocs.io/en/2.1.2/quickstart/),
+[Cheat sheet](https://chimney.readthedocs.io/en/2.1.2/cheatsheet/),
+[Supported transformations](https://chimney.readthedocs.io/en/2.1.2/supported-transformations/),
+[Supported patching](https://chimney.readthedocs.io/en/2.1.2/supported-patching/).

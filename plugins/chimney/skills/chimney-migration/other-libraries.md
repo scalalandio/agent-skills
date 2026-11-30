@@ -1,7 +1,7 @@
 # Coming to Chimney from Scala Automapper, Henkan and Ducktape
 
 Condensed from "Coming from other type-mapping libraries" in
-<https://chimney.readthedocs.io/en/2.1.1/troubleshooting/>. Comparisons there were made against Scala Automapper
+<https://chimney.readthedocs.io/en/2.1.2/troubleshooting/>. Comparisons there were made against Scala Automapper
 0.7.0, Henkan 0.6.5 and Ducktape 0.2.9; newer versions of those libraries may differ.
 
 **Read the tables carefully: the left column is the other library's syntax, NOT Chimney.** Only the right column
@@ -20,7 +20,7 @@ General mapping rules:
 
 ## Scala Automapper (`io.bfil::automapper`, Scala 2.13 JVM only)
 
-| Automapper (not Chimney) | Chimney 2.1.1 |
+| Automapper (not Chimney) | Chimney 2.1.2 |
 |---|---|
 | `import io.bfil.automapper._` | `import io.scalaland.chimney.dsl._` |
 | `automap(source).to[Target]` | `source.transformInto[Target]` |
@@ -47,7 +47,7 @@ val target = source.into[TargetClass]
 
 ## Henkan (`com.kailuowang::henkan-convert` / `henkan-optional`, shapeless-based, Scala 2)
 
-| Henkan (not Chimney) | Chimney 2.1.1 |
+| Henkan (not Chimney) | Chimney 2.1.2 |
 |---|---|
 | `import henkan.convert.Syntax._` | `import io.scalaland.chimney.dsl._` |
 | `employee.to[UnionMember]()` (dropping fields) | `employee.transformInto[UnionMember]` (extra source fields are ignored by default) |
@@ -74,7 +74,7 @@ Ducktape was inspired by Chimney, so most features map one-to-one; the main diff
 
 ### Selectors
 
-| Ducktape (not Chimney) | Chimney 2.1.1 |
+| Ducktape (not Chimney) | Chimney 2.1.2 |
 |---|---|
 | `_.field.nested` | `_.field.nested` |
 | `.element` (collection / `Option` element) | `.everyItem` (collections), `.matchingSome` (`Option`) |
@@ -84,7 +84,7 @@ Ducktape was inspired by Chimney, so most features map one-to-one; the main diff
 
 ### Total transformations
 
-| Ducktape (not Chimney) | Chimney 2.1.1 |
+| Ducktape (not Chimney) | Chimney 2.1.2 |
 |---|---|
 | `import io.github.arainko.ducktape.*` | `import io.scalaland.chimney.dsl.*` |
 | `a.to[B]` | `a.transformInto[B]` |
@@ -112,7 +112,7 @@ wirePerson
 
 ### Fallible transformations
 
-| Ducktape (not Chimney) | Chimney 2.1.1 |
+| Ducktape (not Chimney) | Chimney 2.1.2 |
 |---|---|
 | `given Transformer.Fallible[[a] =>> Either[String, a], String, NonEmptyString] = NonEmptyString.create` | `given PartialTransformer[String, NonEmptyString] = PartialTransformer(s => NonEmptyString.create(s).asResult)` (needs `import io.scalaland.chimney.partial.syntax.*`) |
 | separate `Fallible` instances per error shape (`Either[String, _]` vs `Either[List[String], _]`) | one `PartialTransformer`; error accumulation vs fail-fast is chosen at the call site |

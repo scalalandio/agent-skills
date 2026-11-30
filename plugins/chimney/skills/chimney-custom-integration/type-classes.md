@@ -1,8 +1,8 @@
-# `io.scalaland.chimney.integrations` type classes: full examples (Chimney 2.1.1)
+# `io.scalaland.chimney.integrations` type classes: full examples (Chimney 2.1.2)
 
-Adapted from the 2.1.1 cookbook (<https://chimney.readthedocs.io/en/2.1.1/cookbook/#custom-optional-types> and the
+Adapted from the 2.1.2 cookbook (<https://chimney.readthedocs.io/en/2.1.2/cookbook/#custom-optional-types> and the
 following sections). Sources:
-<https://github.com/scalalandio/chimney/tree/2.1.1/chimney/src/main/scala/io/scalaland/chimney/integrations>.
+<https://github.com/scalalandio/chimney/tree/2.1.2/chimney/src/main/scala/io/scalaland/chimney/integrations>.
 `scala.collection.Factory` is the Scala 2.13 / 3 collection factory. Chimney 2.x does not support Scala 2.12.
 
 ## `DefaultValue`

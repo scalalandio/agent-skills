@@ -9,11 +9,12 @@ description: >-
   stale sealed traits, Scala 3 "result type of implicit definition needs to be given explicitly", "Position.point on
   NoPosition" and -Xss64m, Scala 3.7 "Ambiguous given instances", debug logging (.enableMacrosLogging,
   io.scalaland.chimney.debug._, chimney.logDerivation), flame graphs, chimney.timeout, the 2.1.1 private enum
-  regression (#998), bugs fixed in 2.1.x. Use when a Chimney derivation fails, misbehaves or is slow.
+  regression (#998), Scala.js IRVersionNotSupportedException, bugs fixed in 2.1.x. Use when a Chimney derivation
+  fails, misbehaves or is slow.
 license: Apache-2.0
 metadata:
   library: chimney
-  library-version: "2.1.1"
+  library-version: "2.1.2"
 ---
 
 # Troubleshooting Chimney
@@ -21,9 +22,9 @@ metadata:
 How to read Chimney's compile errors, fix the problems users hit most often, see what the macro did, and which
 issues are bugs of a particular version.
 
-Version: written for Chimney 2.1.1. Check the version in the user's build (`build.sbt` / `build.mill` /
+Version: written for Chimney 2.1.2. Check the version in the user's build (`build.sbt` / `build.mill` /
 `project.scala` `//> using dep`); if it differs, prefer the docs for that version:
-<https://chimney.readthedocs.io/en/2.1.1/troubleshooting/> (replace 2.1.1 with the version used). If the user is
+<https://chimney.readthedocs.io/en/2.1.2/troubleshooting/> (replace 2.1.2 with the version used). If the user is
 on 1.x, or upgrading from it, read `chimney-migration` first. Many 1.x problems (`auto._` imports, `AutoDerived`,
 Scala 3.7 ambiguous givens) do not exist in 2.x.
 
@@ -40,7 +41,7 @@ dto.User
 dto.Address (transforming from: address into: address)
   zip: scala.Int - can't derive transformation from zip: java.lang.String in source type domain.Address
 
-There are default values for zip, the constructor argument/setter in dto.Address. Consider using .enableDefaultValues or .enableDefaultValueForType.
+There are default values for zip, the constructor argument/setter in dto.Address. Consider using .enableDefaultValues or .enableDefaultValueOfType.
 
 Consult https://chimney.readthedocs.io for usage examples.
 ```
@@ -49,8 +50,8 @@ Consult https://chimney.readthedocs.io for usage examples.
   `Chimney can't derive patching for <A> with patch type <Patch>`.
 - `(transforming from: a.b into: c.d)` tells you where in a nested structure the problem is.
 - Read the **hints** at the end. They name the flag to enable: `.enableMethodAccessors`, `.enableInheritedAccessors`,
-  `.enableDefaultValues`, `.enableOptionDefaultsToNone`. The hint text says `.enableDefaultValueForType`, but the
-  DSL method is **`.enableDefaultValueOfType[T]`**.
+  `.enableDefaultValues`, `.enableOptionDefaultsToNone`, `.enableDefaultValueOfType[T]` (before 2.1.2 the hint wrongly
+  said `.enableDefaultValueForType`, which does not exist).
 - When logging is on (see below), the derivation log is printed before the error.
 
 The table of every error line, with causes and fixes, is in [error-messages.md](error-messages.md). The most common:
@@ -127,12 +128,19 @@ This affects Chimney **1.x** only, when a `given Transformer` exists in a compan
 Chimney 2.0.0+ fixes it, so upgrade. On 1.x, the workarounds are `.into[Bar].transform` (summoned inside the macro)
 or an extension method that uses `summonInline[Transformer.AutoDerived[From, To]]`.
 
-### 2.1.1 regression: non-public Scala 3 enums (issue #998)
+### Scala.js: `IRVersionNotSupportedException` when linking (2.1.2+)
 
-Chimney 2.1.1 fails to derive transformations to and from **non-public Scala 3 `enum`s** (`private enum`,
+Chimney 2.1.2 (and Hearth 0.4.6) Scala.js artifacts are compiled with Scala.js 1.23. An older linker cannot read
+their IR and fails with `org.scalajs.ir.IRVersionNotSupportedException` ("... which cannot be read by this version
+(1.22...)"). Upgrade `sbt-scalajs` to 1.23.0+ (scala-cli: `--js-version 1.23.0`, plus `--js-cli-version 1.23.0` if
+its bundled Scala.js CLI is older).
+
+### 2.1.1 regression: non-public Scala 3 enums (issue #998, fixed in 2.1.2)
+
+Chimney **2.1.1** fails to derive transformations to and from **non-public Scala 3 `enum`s** (`private enum`,
 `private[pkg] enum`), even at call sites that can see them. Hearth 0.4.4 started typing parameterless enum cases as
-term references, whose visibility is checked as if the code were used everywhere. The fix is on master and will
-ship in the next release after 2.1.1. Until then:
+term references, whose visibility was checked as if the code were used everywhere. Chimney **2.1.2** (with Hearth
+0.4.6) checks visibility at the call site, so upgrade. If the user cannot upgrade yet:
 
 - make the enum public, or
 - write the `Transformer` / `PartialTransformer` for the enum pair by hand with a `match`, in a place that can see the
@@ -221,7 +229,10 @@ Since 2.1.1, unused parameters of generated code no longer trigger `-Wunused:par
 | 2.1.1 | Scala 2: `chimney.nowarn` crashed the compiler with `Position.point on NoPosition`, and it replaced `@SuppressWarnings` instead of adding to it |
 | 2.1.0 | `Patcher` with mismatched type aliases (#960, via the Hearth 0.4.3 bump; regression test added in 2.1.1) |
 | 2.1.1 | `ChimneyMacroExtension` SPI made public for third-party integrations |
-| next release | non-public Scala 3 enums (#998), see above |
+| 2.1.2 | non-public Scala 3 enums (#998), see above |
+| 2.1.2 | `::` (non-empty `List`) not recognized as a collection, e.g. `::[A]` into `List[B]` did not compile (worked in 1.x) |
+| 2.1.2 | Scala 3: a field whose type is a sealed trait / `enum` reached through an `export` alias crashed with `Expected at least one subtype pattern-match case` (#986) |
+| 2.1.2 | the missing-default-value hint named the non-existent `.enableDefaultValueForType` |
 
 If none of this helps, ask in [GitHub discussions](https://github.com/scalalandio/chimney/discussions) or file an
 [issue](https://github.com/scalalandio/chimney/issues). Include the full error, the `enableMacrosLogging` output, the

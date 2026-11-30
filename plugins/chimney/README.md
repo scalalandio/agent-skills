@@ -1,9 +1,9 @@
 # `chimney` plugin
 
-Skills for **using** [Chimney](https://github.com/scalalandio/chimney) **2.1.1**. Chimney generates type-safe
+Skills for **using** [Chimney](https://github.com/scalalandio/chimney) **2.1.2**. Chimney generates type-safe
 transformations (`Transformer`, `PartialTransformer`), patching (`Patcher`) and bidirectional conversions (`Codec`,
 `Iso`) at compile time, for Scala 2.13 and Scala 3 on the JVM, Scala.js and Scala Native. Docs:
-<https://chimney.readthedocs.io/en/2.1.1/>.
+<https://chimney.readthedocs.io/en/2.1.2/>.
 
 Install: `/plugin install chimney@scalaland` (Claude Code). See the [root README](../../README.md) for other harnesses.
 

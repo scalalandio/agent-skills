@@ -1,4 +1,4 @@
-# Chimney 2.1.1 partial-only overrides
+# Chimney 2.1.2 partial-only overrides
 
 Available on `src.intoPartial[To]` and `PartialTransformer.define[From, To]` (also after `.partial` on a total
 builder). Selector rules (literal lambdas, `.matching[T]`, `.matchingSome`, `.matchingLeft`/`.matchingRight`,
